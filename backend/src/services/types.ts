@@ -5,11 +5,11 @@ import { ITrainingSubmitSolutionRequestDTO, ITrainingsRunSubmitSolutionResponseD
 import { PlaygroundSubmitRequestDTO, IPlaygroundSubmitResponseDTO } from "@dto/playground.dto.js";
 
 export interface ITaskService {
-  getById(taskId: TaskId): Task | undefined;
-  getManyByIds(taskIds: TaskId[]): Task[];
-  getByDifficulty(difficulty: Difficulty): Task[];
-  getByTopic(topicId: TopicId): Task[];
-  getAll(): Task[];
+  getById(taskId: TaskId): Promise<Task | undefined>;
+  getManyByIds(taskIds: TaskId[]): Promise<Task[]>;
+  getByDifficulty(difficulty: Difficulty): Promise<Task[]>;
+  getByTopic(topicId: TopicId): Promise<Task[]>;
+  getAll(): Promise<Task[]>;
 }
 
 export type TaskQueryFilter = {
@@ -21,21 +21,21 @@ export type TaskQueryFilter = {
 };
 
 export interface ITaskAggregatedService {
-  getCatalog(): ITaskCatalogResponse;
-  query(filter: TaskQueryFilter): Task[];
-  getByModule(moduleId: ModuleId): Task[];
-  getBySection(sectionId: SectionId): Task[];
-  getByTopic(topicId: TopicId): Task[];
+  getCatalog(): Promise<ITaskCatalogResponse>;
+  query(filter: TaskQueryFilter): Promise<Task[]>;
+  getByModule(moduleId: ModuleId): Promise<Task[]>;
+  getBySection(sectionId: SectionId): Promise<Task[]>;
+  getByTopic(topicId: TopicId): Promise<Task[]>;
 }
 
 export interface ITrainingTemplateService {
-  getById(id: string): ITrainingTemplate;
-  validateTemplatesOnStartup(): void;
-  getCatalogView(): TrainingCatalogResponseDTO;
+  getById(id: string): Promise<ITrainingTemplate>;
+  validateTemplatesOnStartup(): Promise<void>;
+  getCatalogView(): Promise<TrainingCatalogResponseDTO>;
 }
 
 export interface ITrainingsRunService {
-  startFixedTraining(templateId: string): ITrainingRun;
+  startFixedTraining(templateId: string): Promise<ITrainingRun>;
   handleSolution(
     trainingRunIn: TrainingRunId,
     dto: ITrainingSubmitSolutionRequestDTO

@@ -1,4 +1,5 @@
 import { injectable } from "inversify";
+import { ITrainingTemplate } from "@core/training/types.js";
 import { trainings } from "../db/trainings.js";
 import { ITrainingTemplateRepository } from "@repositories/types.js";
 
@@ -6,11 +7,11 @@ import { ITrainingTemplateRepository } from "@repositories/types.js";
 export class TrainingTemplateRepository implements ITrainingTemplateRepository {
   private table = trainings;
 
-  getAll() {
+  async getAll(): Promise<ITrainingTemplate[]> {
     return this.table;
   }
 
-  getById(id: string) {
+  async getById(id: string): Promise<ITrainingTemplate | undefined> {
     return this.table.find((training) => training.id === id);
   }
 }

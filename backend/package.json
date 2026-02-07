@@ -11,7 +11,11 @@
     "prestart": "npm run build",
     "start": "node dist/app.js",
     "predev": "npm run build",
-    "dev": "concurrently \"tsc -w\" \"tsc-alias -w\" \"nodemon dist/app.js\""
+    "dev": "concurrently \"tsc -w\" \"tsc-alias -w\" \"nodemon dist/app.js\"",
+    "seed:export": "node --import tsx scripts/export-seed-data.ts",
+    "migrate:up": "migrate-mongo up -f migrate-mongo-config.cjs",
+    "migrate:down": "migrate-mongo down -f migrate-mongo-config.cjs",
+    "migrate:status": "migrate-mongo status -f migrate-mongo-config.cjs"
   },
   "dependencies": {
     "@babel/parser": "^7.28.5",
@@ -21,6 +25,8 @@
     "express-winston": "^4.2.0",
     "inversify": "^7.10.8",
     "linkedom": "^0.18.12",
+    "migrate-mongo": "^14.0.7",
+    "mongoose": "^9.1.6",
     "nodemon": "^3.1.11",
     "playwright": "^1.57.0",
     "reflect-metadata": "^0.2.2",
@@ -31,19 +37,20 @@
   },
   "devDependencies": {
     "@babel/types": "^7.28.5",
+    "@eslint/js": "^9.18.0",
     "@types/express": "^5.0.6",
     "@types/rimraf": "^3.0.2",
-    "@eslint/js": "^9.18.0",
+    "@types/uuid": "^10.0.0",
     "eslint": "^9.18.0",
     "globals": "^15.14.0",
     "husky": "^9.0.11",
     "lint-staged": "^15.3.0",
     "prettier": "^3.4.2",
-    "@types/uuid": "^10.0.0",
     "ts-node": "^10.9.2",
     "tsc-alias": "^1.8.16",
-    "typescript-eslint": "^8.20.0",
-    "typescript": "^5.9.3"
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.20.0"
   },
   "lint-staged": {
     "src/**/*.{ts,tsx,js,jsx,json,md,yml,yaml}": [

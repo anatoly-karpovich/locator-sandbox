@@ -28,3 +28,4 @@ export {
   ITrainingRunsRepository,
 };
 export * from "@repositories/types.js";
+export * from "@repositories/mongo/index.js";

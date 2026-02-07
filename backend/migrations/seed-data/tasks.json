@@ -1,0 +1,911 @@
+[
+  {
+    "id": "a5d6f5de-385f-4b50-abca-52370d3fb58a",
+    "title": "Find element by partial text match",
+    "topicId": "d5c21800-ac27-42cd-82aa-bf680c1bcaa9",
+    "difficulty": "beginner",
+    "html": "\n        <div class=\"container\">\n          <header class=\"app-header\">\n            <h1 class=\"app-title\">My Application</h1>\n            <nav class=\"main-nav\">\n              <ul class=\"nav-list\">\n                <li class=\"nav-item\"><a href=\"#\" class=\"nav-link\" data-testid=\"home-link\">Home</a></li>\n                <li class=\"nav-item\"><a href=\"#\" class=\"nav-link\" data-testid=\"about-link\">About</a></li>\n                <li class=\"nav-item\"><a href=\"#\" class=\"nav-link\" data-testid=\"contact-link\">Contact</a></li>\n              </ul>\n            </nav>\n          </header>\n\n          <main class=\"main-content\">\n            <section class=\"hero-section\">\n              <h2 class=\"hero-title\">Welcome to the application</h2>\n              <p class=\"hero-description\">This is a sample application with various elements for testing locator strategies.</p>\n              <button class=\"cta-button\" type=\"button\" aria-label=\"Get started\">Get Started</button>\n            </section>\n          </main>\n\n          <footer class=\"app-footer\">\n            <p class=\"footer-text\">© 2024 My Application. All rights reserved.</p>\n            <div class=\"footer-links\">\n              <a href=\"#\" class=\"footer-link\">Privacy Policy</a>\n              <a href=\"#\" class=\"footer-link\">Terms of Service</a>\n            </div>\n          </footer>\n        </div>\n      ",
+    "expectations": {
+      "count": 1,
+      "text": "Welcome to the application",
+      "visible": true
+    },
+    "studyMaterials": [
+      {
+        "title": "Locator method - getByText()",
+        "url": "https://playwright.dev/docs/api/class-locator#locator-get-by-text"
+      }
+    ],
+    "description": "We use getByText to find elements by partial text match. In this task we expect to find 1 element with text 'Welcome to the application'.",
+    "usageSpec": {
+      "method": "getByText",
+      "argument": {
+        "type": "string"
+      }
+    }
+  },
+  {
+    "id": "6cf7c8b5-0d3e-4238-9db6-ec981976acba",
+    "title": "Find element by exact text match",
+    "topicId": "d5c21800-ac27-42cd-82aa-bf680c1bcaa9",
+    "difficulty": "beginner",
+    "description": "We use getByText to find element by exact text match with option 'exact'",
+    "html": "\n      <ul class=\"menu\">\n        <li>Hello</li>\n        <li>Hello World</li>\n        <li>Hello Universe</li>\n      </ul>\n    ",
+    "expectations": {
+      "count": 1,
+      "text": "Hello",
+      "visible": true
+    },
+    "usageSpec": {
+      "method": "getByText",
+      "argument": {
+        "type": "string"
+      },
+      "options": {
+        "exact": true
+      }
+    },
+    "studyMaterials": [
+      {
+        "title": "Locator method - getByText()",
+        "url": "https://playwright.dev/docs/api/class-locator#locator-get-by-text"
+      }
+    ]
+  },
+  {
+    "id": "f8a1b2c3-d4e5-4f6g-8h9i-j0k1l2m3n4o5p",
+    "title": "Find checkbox by role with checked option",
+    "topicId": "3516b765-b3b9-42c1-bc6c-d67324b0d08c",
+    "difficulty": "beginner",
+    "description": "Use getByRole to find a checkbox element that is checked. Set the 'checked' option to true to find only checked checkboxes.",
+    "html": "\n      <div class=\"form-container\">\n        <h3>Task Settings</h3>\n        <form class=\"task-form\">\n          <div class=\"checkbox-group\">\n            <label>\n              <input type=\"checkbox\" name=\"autoSave\" checked />\n              Enable auto-save\n            </label>\n          </div>\n          <div class=\"checkbox-group\">\n            <label>\n              <input type=\"checkbox\" name=\"notifications\" />\n              Enable notifications\n            </label>\n          </div>\n          <button disabled>Save Settings</button>\n        </form>\n      </div>\n    ",
+    "expectations": {
+      "count": 1,
+      "visible": true
+    },
+    "usageSpec": {
+      "method": "getByRole",
+      "argument": {
+        "type": "string"
+      },
+      "options": {
+        "checked": true
+      }
+    },
+    "studyMaterials": [
+      {
+        "title": "Locator method - getByRole()",
+        "url": "https://playwright.dev/docs/api/class-locator#locator-get-by-role"
+      }
+    ]
+  },
+  {
+    "id": "a1b2c3d4-e5f6-4g7h-8i9j-k0l1m2n3o4p5q",
+    "title": "Find button by role with disabled option",
+    "topicId": "3516b765-b3b9-42c1-bc6c-d67324b0d08c",
+    "difficulty": "beginner",
+    "description": "Use getByRole to find a button element that is disabled. Set the 'disabled' option to true to find only disabled elements.",
+    "html": "\n      <div class=\"user-actions\">\n        <h3>User Management</h3>\n        <div class=\"action-buttons\">\n          <button type=\"button\" class=\"edit-btn\">Edit Profile</button>\n          <button type=\"button\" class=\"delete-btn\" disabled>Delete Account</button>\n          <button type=\"button\" class=\"save-btn\">Save Changes</button>\n        </div>\n        <div class=\"user-status\">\n          <p>Account status: Active</p>\n          <button type=\"button\" class=\"deactivate-btn\" disabled>Deactivate</button>\n        </div>\n      </div>\n    ",
+    "expectations": {
+      "count": 2
+    },
+    "usageSpec": {
+      "method": "getByRole",
+      "argument": {
+        "type": "string"
+      },
+      "options": {
+        "disabled": true
+      }
+    },
+    "studyMaterials": [
+      {
+        "title": "Locator method - getByRole()",
+        "url": "https://playwright.dev/docs/api/class-locator#locator-get-by-role"
+      }
+    ]
+  },
+  {
+    "id": "b2c3d4e5-f6g7-4h8i-9j0k-l1m2n3o4p5q6r",
+    "title": "Find button by role with name option using RegExp",
+    "topicId": "3516b765-b3b9-42c1-bc6c-d67324b0d08c",
+    "difficulty": "beginner",
+    "description": "Use getByRole to find a button element by its accessible name using a regular expression. The 'name' option accepts a RegExp to match button names that contain 'submit' or 'save' (case-insensitive).",
+    "html": "\n      <div class=\"document-editor\">\n        <h3>Document Editor</h3>\n        <div class=\"toolbar\">\n          <button type=\"button\" aria-label=\"Save Document\">??</button>\n          <button type=\"button\" aria-label=\"Review\">??</button>\n          <button type=\"button\" aria-label=\"Print Document\">??</button>\n        </div>\n        <div class=\"content\">\n          <textarea placeholder=\"Enter your content here...\"></textarea>\n        </div>\n        <div class=\"actions\">\n          <button type=\"button\">Cancel</button>\n          <button type=\"button\" aria-label=\"Submit Changes\">Submit</button>\n        </div>\n      </div>\n    ",
+    "expectations": {
+      "count": 2
+    },
+    "usageSpec": {
+      "method": "getByRole",
+      "argument": {
+        "type": "string"
+      },
+      "options": {
+        "name": "/submit|save/i"
+      }
+    },
+    "studyMaterials": [
+      {
+        "title": "Locator method - getByRole()",
+        "url": "https://playwright.dev/docs/api/class-locator#locator-get-by-role"
+      }
+    ]
+  },
+  {
+    "id": "c3d4e5f6-g7h8-4i9j-0k1l-m2n3o4p5q6r7s",
+    "title": "Find button by role with pressed option",
+    "topicId": "3516b765-b3b9-42c1-bc6c-d67324b0d08c",
+    "difficulty": "beginner",
+    "description": "Use getByRole to find a button element that has pressed state. Set the 'pressed' option to true to find buttons that are currently pressed/active.",
+    "html": "\n      <div class=\"text-editor\">\n        <h3>Text Formatting</h3>\n        <div class=\"format-toolbar\">\n          <button type=\"button\" aria-pressed=\"true\" aria-label=\"Bold\">B</button>\n          <button type=\"button\" aria-pressed=\"false\" aria-label=\"Italic\">I</button>\n          <button type=\"button\" aria-pressed=\"false\" aria-label=\"Underline\">U</button>\n        </div>\n        <div class=\"editor-content\">\n          <div contenteditable=\"true\">Sample text content</div>\n        </div>\n      </div>\n    ",
+    "expectations": {
+      "count": 1,
+      "text": "B",
+      "visible": true
+    },
+    "usageSpec": {
+      "method": "getByRole",
+      "argument": {
+        "type": "string"
+      },
+      "options": {
+        "pressed": true
+      }
+    },
+    "studyMaterials": [
+      {
+        "title": "Locator method - getByRole()",
+        "url": "https://playwright.dev/docs/api/class-locator#locator-get-by-role"
+      }
+    ]
+  },
+  {
+    "id": "d4e5f6g7-h8i9-4j0k-1l2m-n3o4p5q6r7s8t",
+    "title": "Find tab by role with selected option",
+    "topicId": "3516b765-b3b9-42c1-bc6c-d67324b0d08c",
+    "difficulty": "beginner",
+    "description": "Use getByRole to find a tab element that is selected. Set the 'selected' option to true to find only the currently selected tab.",
+    "html": "\n      <div class=\"tab-container\">\n        <h3>Settings</h3>\n        <div role=\"tablist\" class=\"tab-list\">\n          <button role=\"tab\" aria-selected=\"false\" aria-controls=\"profile-panel\">Profile</button>\n          <button role=\"tab\" aria-selected=\"true\" aria-controls=\"security-panel\">Security</button>\n          <button role=\"tab\" aria-selected=\"false\" aria-controls=\"notifications-panel\">Notifications</button>\n        </div>\n        <div class=\"tab-content\">\n          <div id=\"profile-panel\" role=\"tabpanel\" hidden>Profile settings...</div>\n          <div id=\"security-panel\" role=\"tabpanel\">Security settings...</div>\n          <div id=\"notifications-panel\" role=\"tabpanel\" hidden>Notification settings...</div>\n        </div>\n      </div>\n    ",
+    "expectations": {
+      "count": 1,
+      "text": "Security",
+      "visible": true
+    },
+    "usageSpec": {
+      "method": "getByRole",
+      "argument": {
+        "type": "string"
+      },
+      "options": {
+        "selected": true
+      }
+    },
+    "studyMaterials": [
+      {
+        "title": "Locator method - getByRole()",
+        "url": "https://playwright.dev/docs/api/class-locator#locator-get-by-role"
+      }
+    ]
+  },
+  {
+    "id": "4a173978-8e26-4fc3-9cea-9c6a1710e25f",
+    "title": "Find input by placeholder text",
+    "topicId": "19981989-8407-48c7-bfc2-659aa098d4f5",
+    "difficulty": "beginner",
+    "description": "Find the email input by its placeholder \"name@example.com\".",
+    "html": "\n      <section class=\"newsletter-panel\">\n        <header class=\"panel-header\">\n          <h3>Newsletter signup</h3>\n          <p class=\"panel-subtitle\">Get weekly updates.</p>\n        </header>\n        <form class=\"newsletter-form\">\n          <div class=\"field\">\n            <input type=\"text\" placeholder=\"Full name\" />\n          </div>\n          <div class=\"field\">\n            <input type=\"email\" placeholder=\"name@example.com\" />\n          </div>\n          <button type=\"submit\">Subscribe</button>\n        </form>\n      </section>\n    ",
+    "expectations": {
+      "count": 1,
+      "placeholder": "name@example.com",
+      "visible": true
+    },
+    "usageSpec": {
+      "method": "getByPlaceholder",
+      "argument": {
+        "type": "string"
+      }
+    },
+    "studyMaterials": [
+      {
+        "title": "Locator method - getByPlaceholder()",
+        "url": "https://playwright.dev/docs/api/class-locator#locator-get-by-placeholder"
+      }
+    ]
+  },
+  {
+    "id": "76472bf8-9b69-4878-9872-235bb9cd0b1f",
+    "title": "Match placeholder with regex",
+    "topicId": "19981989-8407-48c7-bfc2-659aa098d4f5",
+    "difficulty": "beginner",
+    "description": "Find the order input whose placeholder contains the number 2048 (use a RegExp).",
+    "html": "\n      <section class=\"orders-panel\">\n        <header class=\"panel-header\">\n          <h3>Order lookup</h3>\n          <p class=\"panel-subtitle\">Enter the order number.</p>\n        </header>\n        <form class=\"orders-form\">\n          <div class=\"field\">\n            <label for=\"order-a\">Order A</label>\n            <input id=\"order-a\" type=\"text\" placeholder=\"Order #1024\" />\n          </div>\n          <div class=\"field\">\n            <label for=\"order-b\">Order B</label>\n            <input id=\"order-b\" type=\"text\" placeholder=\"Order #2048\" />\n          </div>\n          <div class=\"field\">\n            <label for=\"order-c\">Order C</label>\n            <input id=\"order-c\" type=\"text\" placeholder=\"Order #4096\" />\n          </div>\n        </form>\n      </section>\n    ",
+    "expectations": {
+      "count": 1,
+      "placeholder": "Order #2048",
+      "visible": true
+    },
+    "usageSpec": {
+      "method": "getByPlaceholder",
+      "argument": {
+        "type": "regex"
+      }
+    },
+    "studyMaterials": [
+      {
+        "title": "Locator method - getByPlaceholder()",
+        "url": "https://playwright.dev/docs/api/class-locator#locator-get-by-placeholder"
+      }
+    ]
+  },
+  {
+    "id": "04087c58-91f7-4c09-8946-c62b6e49fe76",
+    "title": "Find input by exact placeholder match",
+    "topicId": "19981989-8407-48c7-bfc2-659aa098d4f5",
+    "difficulty": "beginner",
+    "description": "Find the single input with the exact placeholder \"Search\".",
+    "html": "\n      <section class=\"search-panel\">\n        <header class=\"panel-header\">\n          <h3>Search</h3>\n          <p class=\"panel-subtitle\">Find content quickly.</p>\n        </header>\n        <div class=\"search-fields\">\n          <input type=\"search\" placeholder=\"Search\" />\n          <input type=\"search\" placeholder=\"Search docs\" />\n          <input type=\"search\" placeholder=\"Search tickets\" />\n        </div>\n      </section>\n    ",
+    "expectations": {
+      "count": 1,
+      "placeholder": "Search",
+      "visible": true
+    },
+    "usageSpec": {
+      "method": "getByPlaceholder",
+      "argument": {
+        "type": "string"
+      },
+      "options": {
+        "exact": true
+      }
+    },
+    "studyMaterials": [
+      {
+        "title": "Locator method - getByPlaceholder()",
+        "url": "https://playwright.dev/docs/api/class-locator#locator-get-by-placeholder"
+      }
+    ]
+  },
+  {
+    "id": "35f43500-6a2a-47be-a7f7-9c173c57e107",
+    "title": "Find input by partial placeholder match",
+    "topicId": "19981989-8407-48c7-bfc2-659aa098d4f5",
+    "difficulty": "beginner",
+    "description": "Find the mobile phone input. The placeholder has some extra text, so match the part that clearly points to it.",
+    "html": "\n  <section class=\"contact-form\">\n  <h2>Contact Information</h2>\n  <p>Please provide your phone numbers so we can reach you if needed.</p>\n\n  <div class=\"phone-fields\">\n    <input type=\"tel\" placeholder=\"Phone number (home)\" name=\"phone-home\" />\n    <input type=\"tel\" placeholder=\"Phone number (mobile)\" name=\"phone-mobile\" />\n    <input type=\"tel\" placeholder=\"Phone number (work)\" name=\"phone-work\" />\n  </div>\n</section>\n",
+    "expectations": {
+      "count": 1,
+      "placeholder": "Phone number (mobile)",
+      "visible": true
+    },
+    "usageSpec": {
+      "method": "getByPlaceholder",
+      "argument": {
+        "type": "string"
+      },
+      "options": {
+        "exact": false
+      }
+    },
+    "studyMaterials": [
+      {
+        "title": "Locator method - getByPlaceholder()",
+        "url": "https://playwright.dev/docs/api/class-locator#locator-get-by-placeholder"
+      }
+    ]
+  },
+  {
+    "id": "9baf3ec8-3a9b-4b62-8455-96b2c48fcd13",
+    "title": "Find order input by dynamic placeholder",
+    "topicId": "19981989-8407-48c7-bfc2-659aa098d4f5",
+    "difficulty": "beginner",
+    "description": "Find the order number input. The placeholder starts with \"Order #\" but contains a changing number. Match it using a regular expression.",
+    "html": "\n    <div class=\"container\">\n      <header class=\"app-header\">\n        <h1>Order Tracking</h1>\n      </header>\n\n      <main class=\"main-content\">\n        <section class=\"track-form\">\n          <h2>Track your order</h2>\n          <p>Please enter your order number below:</p>\n          <input type=\"text\" name=\"orderId\" placeholder=\"Order #84539\" />\n          <button>Track</button>\n        </section>\n      </main>\n\n      <footer class=\"app-footer\">\n        <p>Need help? <a href=\"#\">Contact support</a></p>\n      </footer>\n    </div>\n  ",
+    "expectations": {
+      "count": 1,
+      "placeholder": "Order #84539",
+      "visible": true
+    },
+    "usageSpec": {
+      "method": "getByPlaceholder",
+      "argument": {
+        "type": "regex"
+      }
+    },
+    "studyMaterials": [
+      {
+        "title": "Locator method - getByPlaceholder()",
+        "url": "https://playwright.dev/docs/api/class-locator#locator-get-by-placeholder"
+      }
+    ]
+  },
+  {
+    "id": "7e1a1878-0ef4-49fc-a8b6-d34977d42937",
+    "title": "Find 6-digit code input",
+    "topicId": "19981989-8407-48c7-bfc2-659aa098d4f5",
+    "difficulty": "beginner",
+    "description": "Find the input field for a 6-digit verification code. The digits change every time, so use a regular expression to match the pattern.",
+    "html": "\n    <div class=\"container\">\n      <header><h1>Two-Factor Authentication</h1></header>\n\n      <main>\n        <section class=\"code-entry\">\n          <p>A 6-digit code was sent to your device.</p>\n          <input type=\"text\" placeholder=\"Code: 123456\" maxlength=\"6\" />\n          <button>Submit</button>\n        </section>\n      </main>\n\n      <footer><p>Security powered by Acme Inc.</p></footer>\n    </div>\n  ",
+    "expectations": {
+      "count": 1,
+      "placeholder": "Code: 123456",
+      "visible": true
+    },
+    "usageSpec": {
+      "method": "getByPlaceholder",
+      "argument": {
+        "type": "regex"
+      }
+    },
+    "studyMaterials": [
+      {
+        "title": "Locator method - getByPlaceholder()",
+        "url": "https://playwright.dev/docs/api/class-locator#locator-get-by-placeholder"
+      }
+    ]
+  },
+  {
+    "id": "8f2a5d9b-5391-4c94-88db-457b3fe97d5c",
+    "title": "Find company name input with optional hint",
+    "topicId": "19981989-8407-48c7-bfc2-659aa098d4f5",
+    "difficulty": "beginner",
+    "description": "Find the company name input. The placeholder includes \"(optional)\", but that part might vary. Use a regular expression that matches both cases.",
+    "html": "\n    <div class=\"container\">\n      <header><h1>Organization Setup</h1></header>\n\n      <main>\n        <section class=\"company-form\">\n          <p>Tell us about your company.</p>\n          <form>\n            <input type=\"text\" name=\"companyName\" placeholder=\"Company name (optional)\" />\n            <input type=\"text\" name=\"industry\" placeholder=\"Industry\" />\n          </form>\n        </section>\n      </main>\n\n      <footer><p>Step 1 of 3</p></footer>\n    </div>\n  ",
+    "expectations": {
+      "count": 1,
+      "placeholder": "Company name (optional)",
+      "visible": true
+    },
+    "usageSpec": {
+      "method": "getByPlaceholder",
+      "argument": {
+        "type": "regex"
+      }
+    },
+    "studyMaterials": [
+      {
+        "title": "Locator method - getByPlaceholder()",
+        "url": "https://playwright.dev/docs/api/class-locator#locator-get-by-placeholder"
+      }
+    ]
+  },
+  {
+    "id": "d8d7a8ce-07f7-4456-bc5a-f53d1685f984",
+    "title": "Find input with special character in placeholder",
+    "topicId": "19981989-8407-48c7-bfc2-659aa098d4f5",
+    "difficulty": "beginner",
+    "description": "Find the input for company and department. The placeholder includes a special character \"&\". Match it using a regular expression.",
+    "html": "\n    <div class=\"container\">\n      <header><h1>Employment Info</h1></header>\n\n      <main>\n        <section class=\"employment-form\">\n          <form>\n            <label for=\"company-dept\">Company and Department</label>\n            <input type=\"text\" id=\"company-dept\" placeholder=\"Company & department\" />\n          </form>\n        </section>\n      </main>\n\n      <footer><p>Your data is encrypted and secure.</p></footer>\n    </div>\n  ",
+    "expectations": {
+      "count": 1,
+      "placeholder": "Company & department",
+      "visible": true
+    },
+    "usageSpec": {
+      "method": "getByPlaceholder",
+      "argument": {
+        "type": "regex"
+      }
+    },
+    "studyMaterials": [
+      {
+        "title": "Locator method - getByPlaceholder()",
+        "url": "https://playwright.dev/docs/api/class-locator#locator-get-by-placeholder"
+      }
+    ]
+  },
+  {
+    "id": "d009eeb4-bb9b-4ff0-9ad5-32db5bc9e344",
+    "title": "Find search input with optional label",
+    "topicId": "19981989-8407-48c7-bfc2-659aa098d4f5",
+    "difficulty": "beginner",
+    "description": "Find the search input. The placeholder may include \"(optional)\" depending on the page. Match the field regardless of that.",
+    "html": "\n    <div class=\"container\">\n      <header><h1>Keyword Search</h1></header>\n\n      <main>\n        <section class=\"search-panel\">\n          <p>You can search using any relevant keyword.</p>\n          <input type=\"search\" placeholder=\"Search keyword (optional)\" />\n        </section>\n      </main>\n\n      <footer><p>Need help? Visit our <a href=\"#\">FAQ</a>.</p></footer>\n    </div>\n  ",
+    "expectations": {
+      "count": 1,
+      "placeholder": "Search keyword (optional)",
+      "visible": true
+    },
+    "usageSpec": {
+      "method": "getByPlaceholder",
+      "argument": {
+        "type": "regex"
+      }
+    },
+    "studyMaterials": [
+      {
+        "title": "Locator method - getByPlaceholder()",
+        "url": "https://playwright.dev/docs/api/class-locator#locator-get-by-placeholder"
+      }
+    ]
+  },
+  {
+    "id": "2c7c9f5a-fabc-4f3f-a41f-5cd01eae8fae",
+    "title": "Exact placeholder among similar fields",
+    "topicId": "19981989-8407-48c7-bfc2-659aa098d4f5",
+    "difficulty": "beginner",
+    "description": "Find the input with placeholder \"Name\". It sits next to \"Username\", so match the placeholder exactly to avoid the second field.",
+    "html": "\n      <h2>Create Your Profile</h2>\n      <p>Please enter your full name and choose a nickname for the community.</p>\n      <form>\n        <input type=\"text\" placeholder=\"Name\" /><br/>\n        <input type=\"text\" placeholder=\"Username\" /><br/>\n        <button>Submit</button>\n      </form>\n    ",
+    "expectations": {
+      "count": 1,
+      "placeholder": "Name",
+      "visible": true
+    },
+    "usageSpec": {
+      "method": "getByPlaceholder",
+      "argument": {
+        "type": "string"
+      },
+      "options": {
+        "exact": true
+      }
+    },
+    "studyMaterials": [
+      {
+        "title": "Locator method - getByPlaceholder()",
+        "url": "https://playwright.dev/docs/api/class-locator#locator-get-by-placeholder"
+      }
+    ]
+  },
+  {
+    "id": "3f6c1d7b-0f32-4e6e-b2b9-5b6e92d927b6",
+    "title": "Pick the primary email field",
+    "topicId": "19981989-8407-48c7-bfc2-659aa098d4f5",
+    "difficulty": "beginner",
+    "description": "Target the field with placeholder \"Email\" and skip \"Confirm Email\". Both share the word \"Email\", so require an exact placeholder match before filling it.",
+    "html": "\n      <h2>Sign Up</h2>\n      <p>Please enter your email address twice to confirm:</p>\n      <form>\n        <input type=\"email\" placeholder=\"Email\" /><br/>\n        <input type=\"email\" placeholder=\"Confirm Email\" /><br/>\n        <input type=\"password\" placeholder=\"Password\" /><br/>\n        <button>Sign Up</button>\n      </form>\n    ",
+    "expectations": {
+      "count": 1,
+      "placeholder": "Email",
+      "visible": true
+    },
+    "usageSpec": {
+      "method": "getByPlaceholder",
+      "argument": {
+        "type": "string"
+      },
+      "options": {
+        "exact": true
+      }
+    },
+    "studyMaterials": [
+      {
+        "title": "Locator method - getByPlaceholder()",
+        "url": "https://playwright.dev/docs/api/class-locator#locator-get-by-placeholder"
+      }
+    ]
+  },
+  {
+    "id": "5e0a7cbd-1d87-4c03-9f73-2c459e8ff2a9",
+    "title": "Match ticket input with regex",
+    "topicId": "19981989-8407-48c7-bfc2-659aa098d4f5",
+    "difficulty": "beginner",
+    "description": "Find the ticket ID field. The placeholder ends with a changing number, so match the \"Ticket ID: <digits>\" pattern with a regular expression before submitting.",
+    "html": "\n      <h3>Track Your Support Ticket</h3>\n      <p>Enter your support ticket ID to check its status:</p>\n      <form>\n        <input type=\"text\" placeholder=\"Ticket ID: 39421\" />\n        <button>Find Ticket</button>\n      </form>\n    ",
+    "expectations": {
+      "count": 1,
+      "placeholder": "Ticket ID: 39421",
+      "visible": true
+    },
+    "usageSpec": {
+      "method": "getByPlaceholder",
+      "argument": {
+        "type": "regex"
+      }
+    },
+    "studyMaterials": [
+      {
+        "title": "Locator method - getByPlaceholder()",
+        "url": "https://playwright.dev/docs/api/class-locator#locator-get-by-placeholder"
+      }
+    ]
+  },
+  {
+    "id": "7c5c4e0a-8b3b-4cce-9b1c-9c8a5f0c5f5e",
+    "title": "Booking code placeholder with regex",
+    "topicId": "19981989-8407-48c7-bfc2-659aa098d4f5",
+    "difficulty": "beginner",
+    "description": "Find the booking code field. Its placeholder contains a mixed-code like \"ABX-934\", so match the \"Booking code: AAA-999\" pattern with a regex.",
+    "html": "\n      <h3>Check Your Booking</h3>\n      <p>Enter your booking confirmation code to view details:</p>\n      <form>\n        <input type=\"text\" placeholder=\"Booking code: ABX-934\" />\n        <button>View Booking</button>\n      </form>\n    ",
+    "expectations": {
+      "count": 1,
+      "placeholder": "Booking code: ABX-934",
+      "visible": true
+    },
+    "usageSpec": {
+      "method": "getByPlaceholder",
+      "argument": {
+        "type": "regex"
+      }
+    },
+    "studyMaterials": [
+      {
+        "title": "Locator method - getByPlaceholder()",
+        "url": "https://playwright.dev/docs/api/class-locator#locator-get-by-placeholder"
+      }
+    ]
+  },
+  {
+    "id": "0d7f0c43-1d89-4c32-92d3-f6ab4c1a8a31",
+    "title": "Unique email placeholder",
+    "topicId": "19981989-8407-48c7-bfc2-659aa098d4f5",
+    "difficulty": "beginner",
+    "description": "Find the email input whose placeholder is \"Enter your email\". There are no similar placeholders nearby, so a direct match is enough.",
+    "html": "\n      <h3>Newsletter Sign-Up</h3>\n      <p>Enter your email address to subscribe:</p>\n      <form>\n        <input type=\"email\" placeholder=\"Enter your email\" />\n        <button>Subscribe</button>\n      </form>\n    ",
+    "expectations": {
+      "count": 1,
+      "placeholder": "Enter your email",
+      "visible": true
+    },
+    "usageSpec": {
+      "method": "getByPlaceholder",
+      "argument": {
+        "type": "string"
+      }
+    },
+    "studyMaterials": [
+      {
+        "title": "Locator method - getByPlaceholder()",
+        "url": "https://playwright.dev/docs/api/class-locator#locator-get-by-placeholder"
+      }
+    ]
+  },
+  {
+    "id": "9f2b8c14-4e7a-4d2a-b9a3-3b7e4f1c8a12",
+    "title": "Find image by alt text (string)",
+    "topicId": "9063b40b-07af-4be9-abf8-e7b6a5fe5e5a",
+    "difficulty": "beginner",
+    "description": "Use getByAltText when the element is an image or image button and the alt text is the accessible name. Here the alt text is 'City map'.",
+    "html": "\n      <section class=\"gallery\">\n        <img src=\"/img/city.png\" alt=\"City map\" />\n        <img src=\"/img/park.png\" alt=\"Park aerial\" />\n        <img src=\"/img/river.png\" alt=\"River route\" />\n      </section>\n    ",
+    "expectations": {
+      "count": 1,
+      "visible": true
+    },
+    "usageSpec": {
+      "method": "getByAltText",
+      "argument": {
+        "type": "string"
+      }
+    },
+    "studyMaterials": [
+      {
+        "title": "Locator method - getByAltText()",
+        "url": "https://playwright.dev/docs/api/class-locator#locator-get-by-alt-text"
+      }
+    ]
+  },
+  {
+    "id": "1a6c3d9f-2b4e-4f91-8e2d-5c7a3b6d8f10",
+    "title": "Find image by alt text with regex",
+    "topicId": "9063b40b-07af-4be9-abf8-e7b6a5fe5e5a",
+    "difficulty": "beginner",
+    "description": "Use getByAltText with a RegExp when alt texts share a naming pattern. Prefer a string when you know the exact alt text; here the regex targets 'icon-user'.",
+    "html": "\n      <div class=\"icon-row\">\n        <img src=\"/icons/user.svg\" alt=\"icon-user\" />\n        <img src=\"/icons/settings.svg\" alt=\"icon-settings\" />\n        <img src=\"/icons/help.svg\" alt=\"icon-help\" />\n      </div>\n    ",
+    "expectations": {
+      "count": 1,
+      "visible": true
+    },
+    "usageSpec": {
+      "method": "getByAltText",
+      "argument": {
+        "type": "regex"
+      }
+    },
+    "studyMaterials": [
+      {
+        "title": "Locator method - getByAltText()",
+        "url": "https://playwright.dev/docs/api/class-locator#locator-get-by-alt-text"
+      }
+    ]
+  },
+  {
+    "id": "6b1f3c8d-5a2e-4f70-9c13-8d5f2a6b4e91",
+    "title": "Find exact alt text match (exact: true)",
+    "topicId": "9063b40b-07af-4be9-abf8-e7b6a5fe5e5a",
+    "difficulty": "beginner",
+    "description": "Use getByAltText with exact: true when similar alt texts exist; it enforces a whole-string match. Here it selects only 'Brand logo'.",
+    "html": "\n      <section class=\"brand-panel\">\n        <img src=\"/brand/logo.png\" alt=\"Brand logo\" />\n        <img src=\"/brand/logo-dark.png\" alt=\"Brand logo dark\" />\n        <img src=\"/brand/logo-small.png\" alt=\"Brand logo small\" />\n      </section>\n    ",
+    "expectations": {
+      "count": 1,
+      "visible": true
+    },
+    "usageSpec": {
+      "method": "getByAltText",
+      "argument": {
+        "type": "string"
+      },
+      "options": {
+        "exact": true
+      }
+    },
+    "studyMaterials": [
+      {
+        "title": "Locator method - getByAltText()",
+        "url": "https://playwright.dev/docs/api/class-locator#locator-get-by-alt-text"
+      }
+    ]
+  },
+  {
+    "id": "3e7a1b9c-6d2f-4a58-8c21-7b5d3a9f1e04",
+    "title": "Find alt text with extra words (exact: false)",
+    "topicId": "9063b40b-07af-4be9-abf8-e7b6a5fe5e5a",
+    "difficulty": "beginner",
+    "description": "Use getByAltText with exact: false when the alt text includes extra words and you want a partial match. Here 'Billing banner' matches 'Billing banner (beta)'.",
+    "html": "\n      <section class=\"billing-hero\">\n        <img src=\"/img/billing-beta.png\" alt=\"Billing banner (beta)\" />\n        <img src=\"/img/billing-summary.png\" alt=\"Billing summary graphic\" />\n      </section>\n    ",
+    "expectations": {
+      "count": 1,
+      "visible": true
+    },
+    "usageSpec": {
+      "method": "getByAltText",
+      "argument": {
+        "type": "string"
+      },
+      "options": {
+        "exact": false
+      }
+    },
+    "studyMaterials": [
+      {
+        "title": "Locator method - getByAltText()",
+        "url": "https://playwright.dev/docs/api/class-locator#locator-get-by-alt-text"
+      }
+    ]
+  },
+  {
+    "id": "f6c1b5c0-8c0d-4bd4-bf52-15a7f7b88c01",
+    "title": "Find input by label text (string)",
+    "topicId": "ecf8d4e8-1afa-47ba-8867-b7c45603c7b8",
+    "difficulty": "beginner",
+    "description": "Use getByLabel when a control has an associated label; it is more stable than placeholders or CSS selectors. Here the label text is 'Email address' and the field contains 'primary@acme.com'.",
+    "html": "\n      <section class=\"profile-card\">\n        <header class=\"card-header\">\n          <h3>Profile settings</h3>\n          <p class=\"card-subtitle\">Update contact details for your account.</p>\n        </header>\n        <form class=\"profile-form\">\n          <fieldset class=\"form-section\">\n            <legend>Contact info</legend>\n            <div class=\"field\">\n              <label for=\"email-input\">Email address</label>\n              <textarea id=\"email-input\" aria-describedby=\"email-hint\">primary@acme.com</textarea>\n              <p class=\"hint\" id=\"email-hint\">Receipts are sent here.</p>\n            </div>\n            <div class=\"field\">\n              <label for=\"phone-input\">Phone</label>\n              <input id=\"phone-input\" type=\"tel\" readonly />\n            </div>\n          </fieldset>\n          <div class=\"field\">\n            <label for=\"timezone\">Time zone</label>\n            <select id=\"timezone\">\n              <option>UTC</option>\n              <option>GMT+1</option>\n            </select>\n          </div>\n          <div class=\"form-actions\">\n            <button type=\"button\">Cancel</button>\n            <button type=\"submit\">Save changes</button>\n          </div>\n        </form>\n      </section>\n    ",
+    "expectations": {
+      "count": 1,
+      "visible": true,
+      "text": "primary@acme.com"
+    },
+    "usageSpec": {
+      "method": "getByLabel",
+      "argument": {
+        "type": "string"
+      }
+    },
+    "studyMaterials": [
+      {
+        "title": "Locator method - getByLabel()",
+        "url": "https://playwright.dev/docs/api/class-locator#locator-get-by-label"
+      }
+    ]
+  },
+  {
+    "id": "8e96ecc1-4344-4b3d-889f-37324c920db8",
+    "title": "Find the primary email field",
+    "topicId": "ecf8d4e8-1afa-47ba-8867-b7c45603c7b8",
+    "difficulty": "beginner",
+    "description": "Email preferences include several similar fields. Target the one that shows 'Primary inbox'.",
+    "html": "\n      <section class=\"emails-panel\">\n        <header class=\"panel-header\">\n          <h3>Email preferences</h3>\n          <p class=\"panel-subtitle\">Manage how you hear from us.</p>\n        </header>\n        <form class=\"emails-form\">\n          <div class=\"field\">\n            <label for=\"email-short\">Email</label>\n            <textarea id=\"email-short\">Primary inbox</textarea>\n          </div>\n          <div class=\"field\">\n            <label for=\"email-opt-in\">Email notifications</label>\n            <input id=\"email-opt-in\" type=\"checkbox\" />\n          </div>\n          <div class=\"field\">\n            <label for=\"email-long\">Email address</label>\n            <input id=\"email-long\" type=\"email\" readonly />\n          </div>\n          <div class=\"field\">\n            <label for=\"email-work\">Work email</label>\n            <input id=\"email-work\" type=\"email\" />\n          </div>\n        </form>\n      </section>\n    ",
+    "expectations": {
+      "count": 1,
+      "visible": true,
+      "text": "Primary inbox"
+    },
+    "usageSpec": {
+      "method": "getByLabel",
+      "argument": {
+        "type": "string"
+      },
+      "options": {
+        "exact": true
+      }
+    },
+    "studyMaterials": [
+      {
+        "title": "Locator method - getByLabel()",
+        "url": "https://playwright.dev/docs/api/class-locator#locator-get-by-label"
+      }
+    ]
+  },
+  {
+    "id": "6b7b2a1f-1c8b-4dcb-8d6a-5d7e9b3c11a4",
+    "title": "Find extension field by label using RegExp",
+    "topicId": "ecf8d4e8-1afa-47ba-8867-b7c45603c7b8",
+    "difficulty": "beginner",
+    "description": "In this form there are two extension fields: 204 and 2045. Find the field for extension 204 using getByLabel with a RegExp. The label may contain mixed case ('eXt'), extra spaces, or punctuation, so match only the stable parts: the word 'ext' (case-insensitive) and the number 204 as a whole number (avoid matching 2045).",
+    "html": "\n      <form class=\"phones-form\">\n        <fieldset class=\"group\">\n          <legend>Contact numbers</legend>\n\n          <div class=\"field\">\n            <label for=\"phone-us\">Phone +1</label>\n            <input id=\"phone-us\" type=\"tel\" placeholder=\"+1 (555) 123-4567\" />\n          </div>\n\n          <div class=\"field\">\n            <label for=\"phone-uk\">Phone +44</label>\n            <input id=\"phone-uk\" type=\"tel\" placeholder=\"+44 20 1234 5678\" />\n          </div>\n\n          <div class=\"field\">\n            <label for=\"phone-de\">Phone +49</label>\n            <input id=\"phone-de\" type=\"tel\" placeholder=\"+49 30 123456\" />\n          </div>\n\n          <div class=\"field\">\n            <label for=\"phone-ext\">Office eXt .  204</label>\n            <textarea id=\"phone-ext\">Ext 204</textarea>\n          </div>\n\n          <div class=\"field\">\n            <label for=\"phone-ext-legacy\">Office EXT. 2045 (legacy)</label>\n            <textarea id=\"phone-ext-legacy\">Ext 2045</textarea>\n          </div>\n        </fieldset>\n      </form>\n    ",
+    "expectations": {
+      "count": 1,
+      "visible": true,
+      "text": "Ext 204"
+    },
+    "usageSpec": {
+      "method": "getByLabel",
+      "argument": {
+        "type": "regex"
+      }
+    },
+    "studyMaterials": [
+      {
+        "title": "Locator method - getByLabel()",
+        "url": "https://playwright.dev/docs/api/class-locator#locator-get-by-label"
+      }
+    ]
+  },
+  {
+    "id": "4c657c71-34e1-4618-9f4d-f69a79c3f1d2",
+    "title": "Find the tag filter field",
+    "topicId": "ecf8d4e8-1afa-47ba-8867-b7c45603c7b8",
+    "difficulty": "beginner",
+    "description": "In the site search panel, target the tag filter field that currently contains 'Priority'.",
+    "html": "\n      <section class=\"search-panel\">\n        <header class=\"panel-header\">\n          <h3>Site search</h3>\n          <p class=\"panel-subtitle\">Search across pages and docs.</p>\n        </header>\n        <form class=\"search-form\">\n          <div class=\"field\">\n            <label for=\"site-search\">Search site</label>\n            <input id=\"site-search\" type=\"search\" />\n          </div>\n          <div class=\"field\">\n            <label for=\"filter-tag\">\n              Filter by tag\n              <span class=\"helper\">(optional)</span>\n              <span style=\"position: absolute; left: -9999px;\">, max 3 tags</span>\n            </label>\n            <textarea id=\"filter-tag\">Priority</textarea>\n          </div>\n          <div class=\"field\">\n            <label for=\"search-scope\">Scope</label>\n            <select id=\"search-scope\">\n              <option>All content</option>\n              <option>Docs</option>\n              <option>Projects</option>\n            </select>\n          </div>\n        </form>\n      </section>\n    ",
+    "expectations": {
+      "count": 1,
+      "visible": true,
+      "text": "Priority"
+    },
+    "usageSpec": {
+      "method": "getByLabel",
+      "argument": {
+        "type": "string"
+      },
+      "options": {
+        "exact": false
+      }
+    },
+    "studyMaterials": [
+      {
+        "title": "Locator method - getByLabel()",
+        "url": "https://playwright.dev/docs/api/class-locator#locator-get-by-label"
+      }
+    ]
+  },
+  {
+    "id": "7a1d34d2-6d71-45fd-9c53-6f08f5f2a8a9",
+    "title": "Find element by test id (string)",
+    "topicId": "33124b4e-123c-4716-8c5e-0e5c73904e4a",
+    "difficulty": "beginner",
+    "description": "Use getByTestId as a fallback when role/text locators are not reliable; data-testid is a stable, test-only hook. Here the stable id is 'directions'.",
+    "html": "\n      <section class=\"route-actions\">\n        <header class=\"panel-header\">\n          <h3>Trip planner</h3>\n          <p class=\"panel-subtitle\">Pick the next step for your route.</p>\n        </header>\n        <div class=\"action-row\">\n          <button type=\"button\" data-testid=\"directions\">Directions</button>\n          <button type=\"button\" data-testid=\"route-map\">Route map</button>\n          <button type=\"button\" data-testid=\"schedule\">Schedule</button>\n        </div>\n      </section>\n    ",
+    "expectations": {
+      "count": 1,
+      "text": "Directions",
+      "visible": true
+    },
+    "usageSpec": {
+      "method": "getByTestId",
+      "argument": {
+        "type": "string"
+      }
+    },
+    "studyMaterials": [
+      {
+        "title": "Locator method - getByTestId()",
+        "url": "https://playwright.dev/docs/api/class-locator#locator-get-by-test-id"
+      }
+    ]
+  },
+  {
+    "id": "5194d811-7ceb-4f16-8e0f-e30aa4eefdad",
+    "title": "Find element by test id with regex (exact match)",
+    "topicId": "33124b4e-123c-4716-8c5e-0e5c73904e4a",
+    "difficulty": "beginner",
+    "description": "Use getByTestId with a RegExp when multiple ids share a prefix and you need to target one. Prefer role/text if available; here match only 'directions' among similar ids.",
+    "html": "\n      <section class=\"route-panel\">\n        <header class=\"panel-header\">\n          <h3>Navigation tools</h3>\n          <p class=\"panel-subtitle\">Quick access to turn-by-turn tools.</p>\n        </header>\n        <div class=\"tool-row\">\n          <button type=\"button\" data-testid=\"directions\">Directions</button>\n          <button type=\"button\" data-testid=\"directions-map\">Map</button>\n          <button type=\"button\" data-testid=\"directions-list\">Stops</button>\n        </div>\n      </section>\n    ",
+    "expectations": {
+      "count": 1,
+      "text": "Directions",
+      "visible": true
+    },
+    "usageSpec": {
+      "method": "getByTestId",
+      "argument": {
+        "type": "regex"
+      }
+    },
+    "studyMaterials": [
+      {
+        "title": "Locator method - getByTestId()",
+        "url": "https://playwright.dev/docs/api/class-locator#locator-get-by-test-id"
+      }
+    ]
+  },
+  {
+    "id": "81f1d3a2-1f2a-4f6c-9b1f-1e8c5a4b3d2f",
+    "title": "Filter cards with hasText and hasNotText",
+    "topicId": "1f0c2d3e-4b5a-4f6c-8d7e-9a0b1c2d3e4f",
+    "difficulty": "intermediate",
+    "description": "We use locator.filter() with hasText and hasNotText when the base locator is easy (like a card class), but we need to keep only items that mention the right text and exclude misleading labels.\n\nTask: target the Pro plan card that is Recommended and not Deprecated. This task expects both parameters together.",
+    "html": "\n      <section class=\"pricing\">\n        <article class=\"plan-card\">\n          <h3>Starter</h3>\n          <p>Great for learning</p>\n        </article>\n        <article class=\"plan-card plan-card--pro\">\n          <h3>Pro</h3>\n          <p>Best for teams</p>\n          <span class=\"badge\">Recommended</span>\n        </article>\n        <article class=\"plan-card\">\n          <h3>Pro</h3>\n          <p>Recommended for legacy users</p>\n          <span class=\"badge badge--muted\">Deprecated</span>\n        </article>\n      </section>\n    ",
+    "expectations": {
+      "count": 1,
+      "text": "Pro Best for teams Recommended",
+      "visible": true
+    },
+    "usageSpec": {
+      "method": "filter",
+      "options": {
+        "hasText": "Recommended",
+        "hasNotText": "Deprecated"
+      }
+    },
+    "studyMaterials": [
+      {
+        "title": "Locator method - filter()",
+        "url": "https://playwright.dev/docs/api/class-locator#locator-filter"
+      }
+    ]
+  },
+  {
+    "id": "3a7f0a91-2b0b-4cdd-8c88-7f5a3d2c1b0a",
+    "title": "Filter cards with has",
+    "topicId": "1f0c2d3e-4b5a-4f6c-8d7e-9a0b1c2d3e4f",
+    "difficulty": "intermediate",
+    "description": "We use locator.filter() with has when the base locator is easy but the distinguishing clue is a nested element like a button.\n\nTask: target the order card that contains the Ship now button.",
+    "html": "\n      <section class=\"orders\">\n        <article class=\"order-card\">\n          <div class=\"order-meta\">\n            <h3>Order #103</h3>\n            <p>Ready to ship</p>\n          </div>\n          <button class=\"action\" type=\"button\">Ship now</button>\n        </article>\n        <article class=\"order-card\">\n          <div class=\"order-meta\">\n            <h3>Order #104</h3>\n            <p>Ready to ship</p>\n          </div>\n        </article>\n        <article class=\"order-card\">\n          <div class=\"order-meta\">\n            <h3>Order #105</h3>\n            <p>Ready to ship</p>\n          </div>\n        </article>\n      </section>\n    ",
+    "expectations": {
+      "count": 1,
+      "text": "Order #103 Ready to ship Ship now",
+      "visible": true
+    },
+    "usageSpec": {
+      "method": "filter",
+      "options": {
+        "has": "locator"
+      }
+    },
+    "studyMaterials": [
+      {
+        "title": "Locator method - filter()",
+        "url": "https://playwright.dev/docs/api/class-locator#locator-filter"
+      }
+    ]
+  },
+  {
+    "id": "7a6c2c1e-9b4a-4f2d-8e6b-5d4c3b2a1f0e",
+    "title": "Filter cards with hasNot",
+    "topicId": "1f0c2d3e-4b5a-4f6c-8d7e-9a0b1c2d3e4f",
+    "difficulty": "intermediate",
+    "description": "We use locator.filter() with hasNot when the base locator is easy but we need to exclude cards that contain a specific nested element, like a cancelled badge.\n\nTask: target the order card that does not include a cancelled badge.",
+    "html": "\n      <section class=\"orders\">\n        <article class=\"order-card\">\n          <h3>Order #201</h3>\n          <span class=\"status status--cancelled\" aria-label=\"Cancelled\"></span>\n          <p>Refunded</p>\n        </article>\n        <article class=\"order-card\">\n          <h3>Order #202</h3>\n          <span class=\"status status--hold\">Refunded</span>\n        </article>\n        <article class=\"order-card\">\n          <h3>Order #203</h3>\n          <span class=\"status status--cancelled\" aria-label=\"Cancelled\"></span>\n          <p>Refunded</p>\n        </article>\n      </section>\n    ",
+    "expectations": {
+      "count": 1,
+      "text": "Order #202 On hold",
+      "visible": true
+    },
+    "usageSpec": {
+      "method": "filter",
+      "options": {
+        "hasNot": "locator"
+      }
+    },
+    "studyMaterials": [
+      {
+        "title": "Locator method - filter()",
+        "url": "https://playwright.dev/docs/api/class-locator#locator-filter"
+      }
+    ]
+  },
+  {
+    "id": "6c2f1b0e-4c9d-4a7f-8e6d-2b1c0a9f8e7d",
+    "title": "Filter visible notice",
+    "topicId": "1f0c2d3e-4b5a-4f6c-8d7e-9a0b1c2d3e4f",
+    "difficulty": "intermediate",
+    "description": "We use locator.filter({ visible }) when the base locator matches both visible and hidden elements, and we want to keep only the visible ones.\n\nTask: target the visible Maintenance window notice using filter({ visible: true }).",
+    "html": "\n      <section class=\"alerts\">\n        <div class=\"alert\">Maintenance window</div>\n        <div class=\"alert\" style=\"display: none;\">Maintenance window</div>\n        <div class=\"alert\">Backup completed</div>\n      </section>\n    ",
+    "expectations": {
+      "count": 1,
+      "text": "Maintenance window",
+      "visible": true
+    },
+    "usageSpec": {
+      "method": "filter",
+      "options": {
+        "visible": true
+      }
+    },
+    "studyMaterials": [
+      {
+        "title": "Locator method - filter()",
+        "url": "https://playwright.dev/docs/api/class-locator#locator-filter"
+      }
+    ]
+  }
+]

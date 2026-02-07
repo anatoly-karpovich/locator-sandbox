@@ -10,9 +10,9 @@ import { ResponseError } from "@errors/index.js";
 @injectable()
 export class TrainingsController {
   constructor(@inject(TYPES.TrainingTemplateService) private trainingTemplateService: ITrainingTemplateService) {}
-  getCatalog(req: Request, res: Response<TrainingCatalogResponseDTO | ErrorResponseDTO>, next: NextFunction) {
+  async getCatalog(req: Request, res: Response<TrainingCatalogResponseDTO | ErrorResponseDTO>, next: NextFunction) {
     try {
-      const catalog = this.trainingTemplateService.getCatalogView();
+      const catalog = await this.trainingTemplateService.getCatalogView();
       return res.status(HTTP_CODES.OK).json(catalog);
     } catch (err) {
       return next(new ResponseError(HTTP_CODES.SERVER_ERROR, (err as Error).message));

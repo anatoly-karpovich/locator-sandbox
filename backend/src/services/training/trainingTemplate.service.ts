@@ -14,27 +14,27 @@ export class TrainingTemplateService implements ITrainingTemplateService {
     @inject(TYPES.SectionRepository) private sectionsRepository: ISectionRepository
   ) {}
 
-  getById(id: string): ITrainingTemplate {
-    const template = this.trainingTemplatesRepository.getById(id);
+  async getById(id: string): Promise<ITrainingTemplate> {
+    const template = await this.trainingTemplatesRepository.getById(id);
     if (!template) {
       throw new Error(`TrainingTemplate ${id} not found`);
     }
     return template;
   }
 
-  validateTemplatesOnStartup() {
-    const templates = this.trainingTemplatesRepository.getAll();
+  async validateTemplatesOnStartup() {
+    const templates = await this.trainingTemplatesRepository.getAll();
 
     for (const template of templates) {
       for (const taskId of template.taskIds) {
-        this.taskService.getById(taskId);
+        await this.taskService.getById(taskId);
       }
     }
   }
 
-  getCatalogView(): TrainingCatalogResponseDTO {
-    const sections = this.sectionsRepository.getAll();
-    const templates = this.trainingTemplatesRepository.getAll();
+  async getCatalogView(): Promise<TrainingCatalogResponseDTO> {
+    const sections = await this.sectionsRepository.getAll();
+    const templates = await this.trainingTemplatesRepository.getAll();
 
     return {
       catalog: sections.map((section) => {

@@ -1,24 +1,25 @@
 import { injectable } from "inversify";
-import { TaskId, TopicId, Difficulty } from "@core/tasks/types.js";
+import { Task, TaskId, TopicId, Difficulty } from "@core/tasks/types.js";
 import { tasks } from "../db/tasks.js";
 import { ITaskRepository } from "@repositories/types.js";
 
 @injectable()
 export class TaskRepository implements ITaskRepository {
   private table = tasks;
-  getAll() {
+
+  async getAll(): Promise<Task[]> {
     return this.table;
   }
 
-  getByTopic(topicId: TopicId) {
+  async getByTopic(topicId: TopicId): Promise<Task[]> {
     return this.table.filter((task) => task.topicId === topicId);
   }
 
-  getById(id: TaskId) {
+  async getById(id: TaskId): Promise<Task | undefined> {
     return this.table.find((task) => task.id === id);
   }
 
-  getByDifficulty(difficulty: Difficulty) {
+  async getByDifficulty(difficulty: Difficulty): Promise<Task[]> {
     return this.table.filter((task) => task.difficulty === difficulty);
   }
 }

@@ -8,23 +8,24 @@ import { ITaskService } from "@services/types.js";
 export class TaskService implements ITaskService {
   constructor(@inject(TYPES.TaskRepository) private taskRepository: ITaskRepository) {}
 
-  getById(taskId: TaskId): Task | undefined {
+  async getById(taskId: TaskId): Promise<Task | undefined> {
     return this.taskRepository.getById(taskId);
   }
 
-  getManyByIds(taskIds: TaskId[]): Task[] {
-    return taskIds.map((id) => this.getById(id)).filter(Boolean) as Task[];
+  async getManyByIds(taskIds: TaskId[]): Promise<Task[]> {
+    const results = await Promise.all(taskIds.map((id) => this.getById(id)));
+    return results.filter(Boolean) as Task[];
   }
 
-  getByDifficulty(difficulty: Difficulty): Task[] {
+  async getByDifficulty(difficulty: Difficulty): Promise<Task[]> {
     return this.taskRepository.getByDifficulty(difficulty);
   }
 
-  getByTopic(topicId: TopicId): Task[] {
+  async getByTopic(topicId: TopicId): Promise<Task[]> {
     return this.taskRepository.getByTopic(topicId);
   }
 
-  getAll(): Task[] {
+  async getAll(): Promise<Task[]> {
     return this.taskRepository.getAll();
   }
 }

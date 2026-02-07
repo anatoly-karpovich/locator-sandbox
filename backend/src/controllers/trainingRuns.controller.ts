@@ -31,7 +31,7 @@ export class TrainingRunsController {
     const dto = req.body;
     try {
       if (this.isFixedTrainingDTO(dto)) {
-        const result = this.trainingsRunService.startFixedTraining(dto.trainingTemplateId);
+        const result = await this.trainingsRunService.startFixedTraining(dto.trainingTemplateId);
         return res.status(HTTP_CODES.OK).json(result);
       } else {
         return next(new ResponseError(HTTP_CODES.BAD_REQUEST, "Not implemented"));
@@ -75,9 +75,9 @@ export class TrainingRunsController {
     }
   }
 
-  getCatalog(req: Request, res: Response<TrainingCatalogResponseDTO>, next: NextFunction) {
+  async getCatalog(req: Request, res: Response<TrainingCatalogResponseDTO>, next: NextFunction) {
     try {
-      const catalog = this.trainingTemplateService.getCatalogView();
+      const catalog = await this.trainingTemplateService.getCatalogView();
       return res.status(HTTP_CODES.OK).json(catalog);
     } catch (err) {
       return next(new ResponseError(HTTP_CODES.SERVER_ERROR, (err as Error).message));

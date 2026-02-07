@@ -1,19 +1,19 @@
 import { injectable } from "inversify";
+import { ISection, SectionId } from "@core/tasks/types.js";
 import { sections } from "../db/sections.js";
-import { SectionId } from "@core/tasks/types.js";
 import { ISectionRepository } from "@repositories/types.js";
 
 @injectable()
 export class SectionRepository implements ISectionRepository {
-  getById(id: SectionId) {
+  async getById(id: SectionId): Promise<ISection | undefined> {
     return sections.find((s) => s.id === id);
   }
 
-  getByModuleId(moduleId: SectionId) {
+  async getByModuleId(moduleId: SectionId): Promise<ISection[]> {
     return sections.filter((s) => s.moduleId === moduleId);
   }
 
-  getAll() {
+  async getAll(): Promise<ISection[]> {
     return sections;
   }
 }

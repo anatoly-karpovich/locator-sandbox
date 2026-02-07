@@ -8,7 +8,7 @@ import { ITrainingRunsRepository } from "@repositories/types.js";
 export class TrainingRunsRepository implements ITrainingRunsRepository {
   private filePath = path.resolve(process.cwd(), "src/db/trainingRuns.json");
 
-  create(run: Omit<ITrainingRun, "id">): ITrainingRun {
+  async create(run: Omit<ITrainingRun, "id">): Promise<ITrainingRun> {
     const newRun: ITrainingRun = {
       id: Date.now().toString(),
       ...run,
@@ -18,7 +18,7 @@ export class TrainingRunsRepository implements ITrainingRunsRepository {
     return newRun;
   }
 
-  update(runId: TrainingRunId, run: ITrainingRun): ITrainingRun | null {
+  async update(runId: TrainingRunId, run: ITrainingRun): Promise<ITrainingRun | null> {
     const runs = this.readAll();
     const index = runs.findIndex((r) => r.id === runId);
     if (index === -1) return null;
@@ -27,12 +27,12 @@ export class TrainingRunsRepository implements ITrainingRunsRepository {
     return run;
   }
 
-  getById(id: TrainingRunId): ITrainingRun | null {
+  async getById(id: TrainingRunId): Promise<ITrainingRun | null> {
     const runs = this.readAll();
     return runs.find((r) => r.id === id) ?? null;
   }
 
-  getAll(): ITrainingRun[] {
+  async getAll(): Promise<ITrainingRun[]> {
     return this.readAll();
   }
 

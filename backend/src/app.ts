@@ -9,6 +9,7 @@ import { logger, getLogFileInfo } from "./core/logger/logger.js";
 import { container, TYPES } from "./container/index.js";
 import { IBrowserManager } from "@core/playwright/types.js";
 import { gracefulShutdown } from "@core/playwright/gracefulShutdown.js";
+import { connectToDatabase, disconnectDatabase } from "./db/mongoose.js";
 import type { Server } from "node:http";
 
 const app = express();
@@ -50,6 +51,8 @@ let browserManager: IBrowserManager | null = null;
 async function startApp() {
   const PORT = 3333;
   try {
+    await connectToDatabase(process.env.MONGO_URI!);
+
     browserManager = container.get<IBrowserManager>(TYPES.BrowserManager);
     await browserManager.init();
 
@@ -61,7 +64,12 @@ async function startApp() {
   }
 }
 
-process.on("SIGTERM", () => gracefulShutdown({ signal: "SIGTERM", server, browserManager }));
-process.on("SIGINT", () => gracefulShutdown({ signal: "SIGINT", server, browserManager }));
+async function shutdown(signal: string) {
+  await disconnectDatabase();
+  await gracefulShutdown({ signal, server, browserManager });
+}
+
+process.on("SIGTERM", () => shutdown("SIGTERM"));
+process.on("SIGINT", () => shutdown("SIGINT"));
 
 startApp();

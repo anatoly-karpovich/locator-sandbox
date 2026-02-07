@@ -18,10 +18,10 @@ export class TrainingsRunService implements ITrainingsRunService {
     @inject(TYPES.TopicRepository) private topicsRepository: ITopicRepository
   ) {}
 
-  startFixedTraining(templateId: string): ITrainingRun {
-    const template = this.trainingTemplateService.getById(templateId);
+  async startFixedTraining(templateId: string): Promise<ITrainingRun> {
+    const template = await this.trainingTemplateService.getById(templateId);
 
-    const tasks = this.taskService.getManyByIds(template.taskIds);
+    const tasks = await this.taskService.getManyByIds(template.taskIds);
 
     const tasksByTopic = new Map<TopicId, typeof tasks>();
 
@@ -32,26 +32,28 @@ export class TrainingsRunService implements ITrainingsRunService {
       tasksByTopic.get(task.topicId)!.push(task);
     }
 
-    const topics = Array.from(tasksByTopic.entries()).map(([topicId, topicTasks]) => {
-      const topic = this.topicsRepository.getById(topicId);
+    const topics = await Promise.all(
+      Array.from(tasksByTopic.entries()).map(async ([topicId, topicTasks]) => {
+        const topic = await this.topicsRepository.getById(topicId);
 
-      if (!topic) {
-        throw new Error(`Topic ${topicId} not found for training`);
-      }
-      return {
-        id: topic.id,
-        title: topic.title,
-        tasks: topicTasks.map((task) => ({
-          id: task.id,
-          title: task.title,
-          result: {
-            status: TRAINING_RUN_TASK_STATUS.NOT_STARTED,
-            attempts: 0,
-            lastAttempt: null,
-          },
-        })),
-      };
-    });
+        if (!topic) {
+          throw new Error(`Topic ${topicId} not found for training`);
+        }
+        return {
+          id: topic.id,
+          title: topic.title,
+          tasks: topicTasks.map((task) => ({
+            id: task.id,
+            title: task.title,
+            result: {
+              status: TRAINING_RUN_TASK_STATUS.NOT_STARTED,
+              attempts: 0,
+              lastAttempt: null,
+            },
+          })),
+        };
+      })
+    );
 
     const data: Omit<ITrainingRun, "id"> = {
       type: "template",
@@ -62,7 +64,7 @@ export class TrainingsRunService implements ITrainingsRunService {
       createdAt: new Date().toISOString(),
     };
 
-    const run = this.trainingRunsRepository.create(data);
+    const run = await this.trainingRunsRepository.create(data);
     return run;
   }
 
@@ -70,10 +72,10 @@ export class TrainingsRunService implements ITrainingsRunService {
     trainingRunIn: TrainingRunId,
     dto: ITrainingSubmitSolutionRequestDTO
   ): Promise<ITrainingsRunSubmitSolutionResponseDTO> {
-    const run = this.trainingRunsRepository.getById(trainingRunIn);
+    const run = await this.trainingRunsRepository.getById(trainingRunIn);
     if (!run) throw new Error(`Training run "${trainingRunIn}" not found`);
 
-    const task = this.taskService.getById(dto.taskId);
+    const task = await this.taskService.getById(dto.taskId);
     if (!task) throw new Error(`Task "${dto.taskId}" not found`);
 
     const taskEntry = this.findTask(run, dto.taskId);
@@ -104,12 +106,12 @@ export class TrainingsRunService implements ITrainingsRunService {
       taskEntry.result.status = TRAINING_RUN_TASK_STATUS.IN_PROGRESS;
     }
     this.updateRunStatus(run);
-    this.trainingRunsRepository.update(trainingRunIn, run);
+    await this.trainingRunsRepository.update(trainingRunIn, run);
     return execution;
   }
 
   async getRunById(trainingRunId: TrainingRunId) {
-    const run = this.trainingRunsRepository.getById(trainingRunId);
+    const run = await this.trainingRunsRepository.getById(trainingRunId);
     if (!run) throw new Error(`Training run "${trainingRunId}" not found`);
     return run;
   }
