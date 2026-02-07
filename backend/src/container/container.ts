@@ -2,12 +2,12 @@ import "reflect-metadata";
 import { Container } from "inversify";
 import { TYPES } from "./types.js";
 import {
-  TaskRepository,
-  ModuleRepository,
-  SectionRepository,
-  TopicRepository,
-  TrainingTemplateRepository,
-  TrainingRunsRepository,
+  MongoTaskRepository,
+  MongoModuleRepository,
+  MongoSectionRepository,
+  MongoTopicRepository,
+  MongoTrainingTemplateRepository,
+  MongoTrainingRunsRepository,
   ITaskRepository,
   IModuleRepository,
   ISectionRepository,
@@ -53,12 +53,12 @@ const container = new Container({
 });
 
 // repositories
-container.bind<ITaskRepository>(TYPES.TaskRepository).to(TaskRepository);
-container.bind<IModuleRepository>(TYPES.ModuleRepository).to(ModuleRepository);
-container.bind<ISectionRepository>(TYPES.SectionRepository).to(SectionRepository);
-container.bind<ITopicRepository>(TYPES.TopicRepository).to(TopicRepository);
-container.bind<ITrainingTemplateRepository>(TYPES.TrainingTemplateRepository).to(TrainingTemplateRepository);
-container.bind<ITrainingRunsRepository>(TYPES.TrainingRunsRepository).to(TrainingRunsRepository);
+container.bind<ITaskRepository>(TYPES.TaskRepository).to(MongoTaskRepository);
+container.bind<IModuleRepository>(TYPES.ModuleRepository).to(MongoModuleRepository);
+container.bind<ISectionRepository>(TYPES.SectionRepository).to(MongoSectionRepository);
+container.bind<ITopicRepository>(TYPES.TopicRepository).to(MongoTopicRepository);
+container.bind<ITrainingTemplateRepository>(TYPES.TrainingTemplateRepository).to(MongoTrainingTemplateRepository);
+container.bind<ITrainingRunsRepository>(TYPES.TrainingRunsRepository).to(MongoTrainingRunsRepository);
 
 // core helpers
 container.bind<IPlaywrightRunner>(TYPES.PlaywrightRunner).to(PlaywrightRunner);

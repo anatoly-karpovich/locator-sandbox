@@ -16,24 +16,20 @@ export class TaskAggregatedService implements ITaskAggregatedService {
     @inject(TYPES.TopicRepository) private topicsRepository: ITopicRepository
   ) {}
 
-  getCatalog(): ITaskCatalogResponse {
-    const modules = this.moduleRepository.getAll();
+  async getCatalog(): Promise<ITaskCatalogResponse> {
+    const modules = await this.moduleRepository.getAll();
 
-    return {
-      modules: modules.map((module) => {
-        const sections = this.sectionRepository.getByModuleId(module.id);
+    const modulesData = await Promise.all(
+      modules.map(async (module) => {
+        const sections = await this.sectionRepository.getByModuleId(module.id);
 
-        return {
-          id: module.id,
-          title: module.title,
-          sections: sections.map((section) => {
-            const topics = this.topicsRepository.getBySectionId(section.id);
+        const sectionsData = await Promise.all(
+          sections.map(async (section) => {
+            const topics = await this.topicsRepository.getBySectionId(section.id);
 
-            return {
-              id: section.id,
-              title: section.title,
-              topics: topics.map((topic) => {
-                const tasks = this.tasksRepository.getByTopic(topic.id);
+            const topicsData = await Promise.all(
+              topics.map(async (topic) => {
+                const tasks = await this.tasksRepository.getByTopic(topic.id);
 
                 return {
                   id: topic.id,
@@ -42,16 +38,30 @@ export class TaskAggregatedService implements ITaskAggregatedService {
                   difficulties: Array.from(new Set(tasks.map((t) => t.difficulty))),
                   hasUsageSpec: tasks.some((t) => Boolean(t.usageSpec)),
                 };
-              }),
+              })
+            );
+
+            return {
+              id: section.id,
+              title: section.title,
+              topics: topicsData,
             };
-          }),
+          })
+        );
+
+        return {
+          id: module.id,
+          title: module.title,
+          sections: sectionsData,
         };
-      }),
-    };
+      })
+    );
+
+    return { modules: modulesData };
   }
 
-  query(filter: TaskQueryFilter): Task[] {
-    let tasks = this.tasksRepository.getAll();
+  async query(filter: TaskQueryFilter): Promise<Task[]> {
+    let tasks = await this.tasksRepository.getAll();
 
     if (filter.difficulty) {
       tasks = tasks.filter((t) => t.difficulty === filter.difficulty);
@@ -62,16 +72,16 @@ export class TaskAggregatedService implements ITaskAggregatedService {
     }
 
     if (filter.sectionId) {
-      const topicIds = this.topicsRepository.getBySectionId(filter.sectionId).map((t) => t.id);
-
+      const topics = await this.topicsRepository.getBySectionId(filter.sectionId);
+      const topicIds = topics.map((t) => t.id);
       tasks = tasks.filter((t) => topicIds.includes(t.topicId));
     }
 
     if (filter.moduleId) {
-      const sectionIds = this.sectionRepository.getByModuleId(filter.moduleId).map((s) => s.id);
-
-      const topicIds = this.topicsRepository.getBySectionId(sectionIds).map((t) => t.id);
-
+      const sections = await this.sectionRepository.getByModuleId(filter.moduleId);
+      const sectionIds = sections.map((s) => s.id);
+      const topics = await this.topicsRepository.getBySectionId(sectionIds);
+      const topicIds = topics.map((t) => t.id);
       tasks = tasks.filter((t) => topicIds.includes(t.topicId));
     }
 
@@ -82,21 +92,23 @@ export class TaskAggregatedService implements ITaskAggregatedService {
     return tasks;
   }
 
-  getByModule(moduleId: ModuleId): Task[] {
-    const sectionIds = this.sectionRepository.getByModuleId(moduleId).map((s) => s.id);
-
-    const topicIds = this.topicsRepository.getBySectionId(sectionIds).map((t) => t.id);
-
-    return this.taskService.getAll().filter((task) => topicIds.includes(task.topicId));
+  async getByModule(moduleId: ModuleId): Promise<Task[]> {
+    const sections = await this.sectionRepository.getByModuleId(moduleId);
+    const sectionIds = sections.map((s) => s.id);
+    const topics = await this.topicsRepository.getBySectionId(sectionIds);
+    const topicIds = topics.map((t) => t.id);
+    const allTasks = await this.taskService.getAll();
+    return allTasks.filter((task) => topicIds.includes(task.topicId));
   }
 
-  getBySection(sectionId: SectionId): Task[] {
-    const topicIds = this.topicsRepository.getBySectionId(sectionId).map((t) => t.id);
-
-    return this.taskService.getAll().filter((task) => topicIds.includes(task.topicId));
+  async getBySection(sectionId: SectionId): Promise<Task[]> {
+    const topics = await this.topicsRepository.getBySectionId(sectionId);
+    const topicIds = topics.map((t) => t.id);
+    const allTasks = await this.taskService.getAll();
+    return allTasks.filter((task) => topicIds.includes(task.topicId));
   }
 
-  getByTopic(topicId: TopicId): Task[] {
+  async getByTopic(topicId: TopicId): Promise<Task[]> {
     return this.taskService.getByTopic(topicId);
   }
 }

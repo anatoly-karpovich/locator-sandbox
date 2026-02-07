@@ -1,42 +1,38 @@
-import { Difficulty, Task, TaskId, TopicId, ModuleId, SectionId } from "@core/tasks/types.js";
-import { modules } from "../db/modules.js";
-import { sections } from "../db/sections.js";
-import { topics } from "../db/topics.js";
-import { trainings } from "../db/trainings.js";
-import { ITrainingRun, TrainingRunId } from "@core/training/types.js";
+import { Difficulty, IModule, ISection, ITopic, Task, TaskId, TopicId, ModuleId, SectionId } from "@core/tasks/types.js";
+import { ITrainingRun, ITrainingTemplate, TrainingRunId } from "@core/training/types.js";
 
 export interface ITaskRepository {
-  getAll(): Task[];
-  getByTopic(topicId: TopicId): Task[];
-  getById(id: TaskId): Task | undefined;
-  getByDifficulty(difficulty: Difficulty): Task[];
+  getAll(): Promise<Task[]>;
+  getByTopic(topicId: TopicId): Promise<Task[]>;
+  getById(id: TaskId): Promise<Task | undefined>;
+  getByDifficulty(difficulty: Difficulty): Promise<Task[]>;
 }
 
 export interface IModuleRepository {
-  getById(id: ModuleId): (typeof modules)[number] | undefined;
-  getAll(): typeof modules;
+  getById(id: ModuleId): Promise<IModule | undefined>;
+  getAll(): Promise<IModule[]>;
 }
 
 export interface ISectionRepository {
-  getById(id: SectionId): (typeof sections)[number] | undefined;
-  getByModuleId(moduleId: SectionId): typeof sections;
-  getAll(): typeof sections;
+  getById(id: SectionId): Promise<ISection | undefined>;
+  getByModuleId(moduleId: SectionId): Promise<ISection[]>;
+  getAll(): Promise<ISection[]>;
 }
 
 export interface ITopicRepository {
-  getById(id: TopicId): (typeof topics)[number] | undefined;
-  getBySectionId(sectionId: SectionId | SectionId[]): typeof topics;
-  getAll(): typeof topics;
+  getById(id: TopicId): Promise<ITopic | undefined>;
+  getBySectionId(sectionId: SectionId | SectionId[]): Promise<ITopic[]>;
+  getAll(): Promise<ITopic[]>;
 }
 
 export interface ITrainingTemplateRepository {
-  getAll(): typeof trainings;
-  getById(id: string): (typeof trainings)[number] | undefined;
+  getAll(): Promise<ITrainingTemplate[]>;
+  getById(id: string): Promise<ITrainingTemplate | undefined>;
 }
 
 export interface ITrainingRunsRepository {
-  create(run: Omit<ITrainingRun, "id">): ITrainingRun;
-  update(runId: TrainingRunId, run: ITrainingRun): ITrainingRun | null;
-  getById(id: TrainingRunId): ITrainingRun | null;
-  getAll(): ITrainingRun[];
+  create(run: Omit<ITrainingRun, "id">): Promise<ITrainingRun>;
+  update(runId: TrainingRunId, run: ITrainingRun): Promise<ITrainingRun | null>;
+  getById(id: TrainingRunId): Promise<ITrainingRun | null>;
+  getAll(): Promise<ITrainingRun[]>;
 }
