@@ -15,7 +15,7 @@ export class TasksController {
   async getById(req: Request, res: Response, next: NextFunction) {
     const id = req.params.id;
 
-    const task = await this.taskService.getById(id);
+    const task = await this.taskService.getById(Array.isArray(id) ? id[0] : id);
 
     if (!task) return next(new ResponseError(HTTP_CODES.NOT_FOUND, "Task not found"));
 
