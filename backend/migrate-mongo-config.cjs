@@ -11,6 +11,7 @@ module.exports = {
   },
   migrationsDir: "migrations",
   changelogCollectionName: "changelog",
+  lockCollectionName: "changelog_lock",
   migrationFileExtension: ".js",
   useFileHash: false,
   moduleSystem: "commonjs",

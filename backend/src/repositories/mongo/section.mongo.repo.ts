@@ -1,7 +1,7 @@
 import { injectable } from "inversify";
 import type { ISection, SectionId } from "@core/tasks/types.js";
 import type { ISectionRepository } from "@repositories/types.js";
-import { SectionModel } from "../../db/models/index.js";
+import { SectionModel } from "@db/models/index.js";
 
 function toSection(doc: { _id: string; title: string; moduleId: string }): ISection {
   return { id: doc._id, title: doc.title, moduleId: doc.moduleId };

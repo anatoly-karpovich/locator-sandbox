@@ -1,7 +1,7 @@
 import { injectable } from "inversify";
 import type { IModule, ModuleId } from "@core/tasks/types.js";
 import type { IModuleRepository } from "@repositories/types.js";
-import { ModuleModel } from "../../db/models/index.js";
+import { ModuleModel } from "@db/models/index.js";
 
 @injectable()
 export class MongoModuleRepository implements IModuleRepository {

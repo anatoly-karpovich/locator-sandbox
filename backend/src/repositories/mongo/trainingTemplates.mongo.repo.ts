@@ -1,7 +1,7 @@
 import { injectable } from "inversify";
 import type { ITrainingTemplate } from "@core/training/types.js";
 import type { ITrainingTemplateRepository } from "@repositories/types.js";
-import { TrainingTemplateModel } from "../../db/models/index.js";
+import { TrainingTemplateModel } from "@db/models/index.js";
 
 function toTemplate(doc: any): ITrainingTemplate {
   const { _id, __v, ...rest } = doc;

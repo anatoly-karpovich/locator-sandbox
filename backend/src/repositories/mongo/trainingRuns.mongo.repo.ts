@@ -2,7 +2,7 @@ import { injectable } from "inversify";
 import { Types } from "mongoose";
 import type { ITrainingRun, TrainingRunId } from "@core/training/types.js";
 import type { ITrainingRunsRepository } from "@repositories/types.js";
-import { TrainingRunModel } from "../../db/models/index.js";
+import { TrainingRunModel } from "@db/models/index.js";
 
 function toRun(doc: any): ITrainingRun {
   const { _id, __v, ...rest } = doc;

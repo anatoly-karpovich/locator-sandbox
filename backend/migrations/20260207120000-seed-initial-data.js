@@ -7,29 +7,19 @@ const trainings = require("./seed-data/trainings.json");
 module.exports = {
   async up(db) {
     if (modules.length > 0) {
-      await db
-        .collection("modules")
-        .insertMany(modules.map((m) => ({ _id: m.id, ...m })));
+      await db.collection("modules").insertMany(modules.map((m) => ({ _id: m.id, ...m })));
     }
     if (sections.length > 0) {
-      await db
-        .collection("sections")
-        .insertMany(sections.map((s) => ({ _id: s.id, ...s })));
+      await db.collection("sections").insertMany(sections.map((s) => ({ _id: s.id, ...s })));
     }
     if (topics.length > 0) {
-      await db
-        .collection("topics")
-        .insertMany(topics.map((t) => ({ _id: t.id, ...t })));
+      await db.collection("topics").insertMany(topics.map((t) => ({ _id: t.id, ...t })));
     }
     if (tasks.length > 0) {
-      await db
-        .collection("tasks")
-        .insertMany(tasks.map((t) => ({ _id: t.id, ...t })));
+      await db.collection("tasks").insertMany(tasks.map((t) => ({ _id: t.id, ...t })));
     }
     if (trainings.length > 0) {
-      await db
-        .collection("trainingTemplates")
-        .insertMany(trainings.map((t) => ({ _id: t.id, ...t })));
+      await db.collection("trainingTemplates").insertMany(trainings.map((t) => ({ _id: t.id, ...t })));
     }
   },
 

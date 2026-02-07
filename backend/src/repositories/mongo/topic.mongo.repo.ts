@@ -1,7 +1,7 @@
 import { injectable } from "inversify";
 import type { ITopic, TopicId, SectionId } from "@core/tasks/types.js";
 import type { ITopicRepository } from "@repositories/types.js";
-import { TopicModel } from "../../db/models/index.js";
+import { TopicModel } from "@db/models/index.js";
 
 function toTopic(doc: { _id: string; title: string; sectionId: string }): ITopic {
   return { id: doc._id, title: doc.title, sectionId: doc.sectionId };

@@ -1,7 +1,7 @@
 import { injectable } from "inversify";
 import type { Difficulty, Task, TaskId, TopicId } from "@core/tasks/types.js";
 import type { ITaskRepository } from "@repositories/types.js";
-import { TaskModel } from "../../db/models/index.js";
+import { TaskModel } from "@db/models/index.js";
 
 function toTask(doc: any): Task {
   const { _id, __v, ...rest } = doc;
